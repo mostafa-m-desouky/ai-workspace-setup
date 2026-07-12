@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: #f4f5f7;
+      color: #1a1a2e;
+      line-height: 1.5;
+    }
+
+    main {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 4rem;
+    }
+
+    header h1 {
+      margin: 0 0 0.25rem;
+      font-size: 1.75rem;
+    }
+
+    header p {
+      margin: 0 0 2rem;
+      color: #5c5c7a;
+      font-size: 0.95rem;
+    }
+
+    form {
+      background: #fff;
+      border: 1px solid #e2e4ea;
+      border-radius: 12px;
+      padding: 1.75rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    }
+
+    fieldset {
+      border: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    legend {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #5c5c7a;
+      margin-bottom: 1.25rem;
+    }
+
+    .field {
+      margin-bottom: 1.25rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+
+    input {
+      width: 100%;
+      padding: 0.6rem 0.75rem;
+      font-size: 0.95rem;
+      border: 1px solid #c8cad4;
+      border-radius: 8px;
+      background: #fff;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #4f6ef7;
+      box-shadow: 0 0 0 3px rgba(79, 110, 247, 0.15);
+    }
+
+    input[aria-invalid="true"] {
+      border-color: #d93025;
+    }
+
+    input[aria-invalid="true"]:focus {
+      box-shadow: 0 0 0 3px rgba(217, 48, 37, 0.15);
+    }
+
+    .error {
+      display: none;
+      margin-top: 0.35rem;
+      font-size: 0.8rem;
+      color: #d93025;
+    }
+
+    .error:not(:empty) {
+      display: block;
+    }
+
+    .hint {
+      font-size: 0.8rem;
+      font-weight: 400;
+      color: #5c5c7a;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.75rem;
+      margin-top: 1.75rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid #e2e4ea;
+    }
+
+    button {
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 0.55rem 1.1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    button[type="reset"] {
+      background: #fff;
+      border-color: #c8cad4;
+    }
+
+    button[type="submit"] {
+      background: #4f6ef7;
+      color: #fff;
+    }
+
+    button[type="submit"]:hover {
+      background: #3d58d4;
+    }
+
+    [role="status"] {
+      display: none;
+      margin-top: 1rem;
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      background: #e8f5e9;
+      color: #2e7d32;
+      border: 1px solid #a5d6a7;
+    }
+
+    [role="status"]:not(:empty) {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1 id="page-title">Settings</h1>
+      <p id="page-desc">Update your account details. All fields are required.</p>
+    </header>
+
+    <form id="settings-form" novalidate aria-labelledby="page-title" aria-describedby="page-desc">
+      <fieldset>
+        <legend>Account</legend>
+
+        <div class="field">
+          <label for="name">Name</label>
+          <input
+            type="text"
+            id="name"
+            name="name"
+            autocomplete="name"
+            required
+            aria-required="true"
+            aria-describedby="name-error"
+            placeholder="Jane Doe"
+          >
+          <span class="error" id="name-error" role="alert" aria-live="polite"></span>
+        </div>
+
+        <div class="field">
+          <label for="email">Email</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            autocomplete="email"
+            required
+            aria-required="true"
+            aria-describedby="email-error"
+            placeholder="jane@example.com"
+            inputmode="email"
+          >
+          <span class="error" id="email-error" role="alert" aria-live="polite"></span>
+        </div>
+
+        <div class="field">
+          <label for="password">
+            Password
+            <span class="hint">(min. 8 characters, at least one number)</span>
+          </label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            autocomplete="new-password"
+            required
+            aria-required="true"
+            aria-describedby="password-error password-hint"
+            minlength="8"
+          >
+          <span class="hint" id="password-hint">Password is never stored in plain text on submit.</span>
+          <span class="error" id="password-error" role="alert" aria-live="polite"></span>
+        </div>
+      </fieldset>
+
+      <div class="actions">
+        <button type="reset">Reset</button>
+        <button type="submit">Save settings</button>
+      </div>
+    </form>
+
+    <p id="form-status" role="status" aria-live="polite"></p>
+  </main>
+
+  <script src="validators.js"></script>
+  <script>
+    const { validateName, validateEmail, validatePassword } = window.Validators;
+
+    const form = document.getElementById("settings-form");
+    const statusEl = document.getElementById("form-status");
+
+    const fieldConfig = {
+      name: { validate: validateName, inputId: "name" },
+      email: { validate: validateEmail, inputId: "email" },
+      password: { validate: validatePassword, inputId: "password" },
+    };
+
+    function setFieldState(inputId, message) {
+      const input = document.getElementById(inputId);
+      const errorEl = document.getElementById(`${inputId}-error`);
+      const isInvalid = Boolean(message);
+
+      input.setAttribute("aria-invalid", String(isInvalid));
+      errorEl.textContent = message;
+    }
+
+    function validateField(name) {
+      const config = fieldConfig[name];
+      const input = document.getElementById(config.inputId);
+      const message = config.validate(input.value);
+      setFieldState(config.inputId, message);
+      return !message;
+    }
+
+    function validateAll() {
+      return Object.keys(fieldConfig).every(validateField);
+    }
+
+    form.addEventListener("input", (event) => {
+      if (fieldConfig[event.target.name]) {
+        validateField(event.target.name);
+      }
+    });
+
+    form.addEventListener("blur", (event) => {
+      if (fieldConfig[event.target.name]) {
+        validateField(event.target.name);
+      }
+    }, true);
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      statusEl.textContent = "";
+
+      if (!validateAll()) {
+        const firstInvalid = form.querySelector('[aria-invalid="true"]');
+        if (firstInvalid) firstInvalid.focus();
+        statusEl.textContent = "";
+        return;
+      }
+
+      statusEl.textContent = "Settings saved successfully.";
+    });
+
+    form.addEventListener("reset", () => {
+      statusEl.textContent = "";
+      Object.values(fieldConfig).forEach(({ inputId }) => {
+        setFieldState(inputId, "");
+        document.getElementById(inputId).removeAttribute("aria-invalid");
+      });
+    });
+  </script>
+</body>
+</html>
