@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: #f4f5f7;
+      color: #1a1a2e;
+      line-height: 1.5;
+    }
+
+    .page {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 4rem;
+    }
+
+    header {
+      margin-bottom: 2rem;
+    }
+
+    header h1 {
+      margin: 0 0 0.25rem;
+      font-size: 1.75rem;
+      font-weight: 700;
+    }
+
+    header p {
+      margin: 0;
+      color: #5c5c7a;
+      font-size: 0.95rem;
+    }
+
+    form {
+      background: #fff;
+      border: 1px solid #e2e4ea;
+      border-radius: 12px;
+      padding: 1.75rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    }
+
+    fieldset {
+      border: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    legend {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #5c5c7a;
+      margin-bottom: 1.25rem;
+    }
+
+    .field {
+      margin-bottom: 1.25rem;
+    }
+
+    .field:last-of-type {
+      margin-bottom: 0;
+    }
+
+    label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+
+    .hint {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 400;
+      color: #5c5c7a;
+      margin-top: 0.2rem;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="url"],
+    select {
+      width: 100%;
+      padding: 0.6rem 0.75rem;
+      font-size: 0.95rem;
+      border: 1px solid #c8cad4;
+      border-radius: 8px;
+      background: #fff;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    input:focus,
+    select:focus {
+      outline: none;
+      border-color: #4f6ef7;
+      box-shadow: 0 0 0 3px rgba(79, 110, 247, 0.15);
+    }
+
+    input.invalid,
+    select.invalid {
+      border-color: #d93025;
+    }
+
+    input.invalid:focus,
+    select.invalid:focus {
+      box-shadow: 0 0 0 3px rgba(217, 48, 37, 0.15);
+    }
+
+    .error {
+      display: none;
+      margin-top: 0.35rem;
+      font-size: 0.8rem;
+      color: #d93025;
+    }
+
+    .error.visible {
+      display: block;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+    }
+
+    .checkbox-row input[type="checkbox"] {
+      width: 1rem;
+      height: 1rem;
+      margin-top: 0.15rem;
+      accent-color: #4f6ef7;
+    }
+
+    .checkbox-row label {
+      margin-bottom: 0;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.75rem;
+      margin-top: 1.75rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid #e2e4ea;
+    }
+
+    button {
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 0.55rem 1.1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background 0.15s;
+    }
+
+    button[type="reset"] {
+      background: #fff;
+      border-color: #c8cad4;
+      color: #1a1a2e;
+    }
+
+    button[type="reset"]:hover {
+      background: #f4f5f7;
+    }
+
+    button[type="submit"] {
+      background: #4f6ef7;
+      color: #fff;
+    }
+
+    button[type="submit"]:hover {
+      background: #3d58d4;
+    }
+
+    .toast {
+      display: none;
+      margin-top: 1rem;
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      background: #e8f5e9;
+      color: #2e7d32;
+      border: 1px solid #a5d6a7;
+    }
+
+    .toast.visible {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <h1>Settings</h1>
+      <p>Manage your profile and workspace preferences.</p>
+    </header>
+
+    <form id="settings-form" novalidate>
+      <fieldset>
+        <legend>Profile</legend>
+
+        <div class="field">
+          <label for="display-name">Display name</label>
+          <input
+            type="text"
+            id="display-name"
+            name="displayName"
+            autocomplete="name"
+            required
+            minlength="2"
+            maxlength="50"
+            placeholder="Jane Doe"
+          >
+          <span class="error" id="display-name-error" role="alert"></span>
+        </div>
+
+        <div class="field">
+          <label for="email">Email</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            autocomplete="email"
+            required
+            placeholder="jane@example.com"
+          >
+          <span class="error" id="email-error" role="alert"></span>
+        </div>
+
+        <div class="field">
+          <label for="username">Username</label>
+          <span class="hint">Letters, numbers, and underscores only.</span>
+          <input
+            type="text"
+            id="username"
+            name="username"
+            autocomplete="username"
+            required
+            minlength="3"
+            maxlength="20"
+            pattern="[a-zA-Z0-9_]+"
+            placeholder="jane_doe"
+          >
+          <span class="error" id="username-error" role="alert"></span>
+        </div>
+      </fieldset>
+
+      <fieldset style="margin-top: 1.75rem;">
+        <legend>Preferences</legend>
+
+        <div class="field">
+          <label for="timezone">Timezone</label>
+          <select id="timezone" name="timezone" required>
+            <option value="">Select a timezone</option>
+            <option value="UTC">UTC</option>
+            <option value="America/New_York">Eastern Time (US)</option>
+            <option value="America/Chicago">Central Time (US)</option>
+            <option value="America/Denver">Mountain Time (US)</option>
+            <option value="America/Los_Angeles">Pacific Time (US)</option>
+            <option value="Europe/London">London</option>
+            <option value="Europe/Berlin">Berlin</option>
+            <option value="Asia/Tokyo">Tokyo</option>
+          </select>
+          <span class="error" id="timezone-error" role="alert"></span>
+        </div>
+
+        <div class="field">
+          <label for="website">Website <span class="hint">(optional)</span></label>
+          <input
+            type="url"
+            id="website"
+            name="website"
+            placeholder="https://example.com"
+          >
+          <span class="error" id="website-error" role="alert"></span>
+        </div>
+
+        <div class="field">
+          <div class="checkbox-row">
+            <input type="checkbox" id="notifications" name="notifications">
+            <label for="notifications">Send email notifications for workspace updates</label>
+          </div>
+        </div>
+      </fieldset>
+
+      <div class="actions">
+        <button type="reset">Reset</button>
+        <button type="submit">Save settings</button>
+      </div>
+    </form>
+
+    <p class="toast" id="toast" role="status">Settings saved successfully.</p>
+  </div>
+
+  <script>
+    const form = document.getElementById("settings-form");
+    const toast = document.getElementById("toast");
+
+    const validators = {
+      displayName: (value) => {
+        const trimmed = value.trim();
+        if (!trimmed) return "Display name is required.";
+        if (trimmed.length < 2) return "Display name must be at least 2 characters.";
+        if (trimmed.length > 50) return "Display name must be 50 characters or fewer.";
+        return "";
+      },
+
+      email: (value) => {
+        const trimmed = value.trim();
+        if (!trimmed) return "Email is required.";
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) return "Enter a valid email address.";
+        return "";
+      },
+
+      username: (value) => {
+        const trimmed = value.trim();
+        if (!trimmed) return "Username is required.";
+        if (trimmed.length < 3) return "Username must be at least 3 characters.";
+        if (trimmed.length > 20) return "Username must be 20 characters or fewer.";
+        if (!/^[a-zA-Z0-9_]+$/.test(trimmed)) return "Username may only contain letters, numbers, and underscores.";
+        return "";
+      },
+
+      timezone: (value) => {
+        if (!value) return "Please select a timezone.";
+        return "";
+      },
+
+      website: (value) => {
+        const trimmed = value.trim();
+        if (!trimmed) return "";
+        try {
+          const url = new URL(trimmed);
+          if (!["http:", "https:"].includes(url.protocol)) return "Website must use http or https.";
+        } catch {
+          return "Enter a valid URL (e.g. https://example.com).";
+        }
+        return "";
+      },
+    };
+
+    function showError(fieldId, message) {
+      const input = document.getElementById(fieldId);
+      const errorEl = document.getElementById(`${fieldId}-error`);
+      input.classList.toggle("invalid", Boolean(message));
+      errorEl.textContent = message;
+      errorEl.classList.toggle("visible", Boolean(message));
+    }
+
+    function validateField(name) {
+      const input = form.elements[name];
+      if (!input || !validators[name]) return true;
+      const message = validators[name](input.value);
+      showError(input.id, message);
+      return !message;
+    }
+
+    function validateAll() {
+      let valid = true;
+      for (const name of Object.keys(validators)) {
+        if (!validateField(name)) valid = false;
+      }
+      return valid;
+    }
+
+    form.addEventListener("input", (e) => {
+      const field = e.target.name;
+      if (validators[field]) validateField(field);
+    });
+
+    form.addEventListener("blur", (e) => {
+      const field = e.target.name;
+      if (validators[field]) validateField(field);
+    }, true);
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      toast.classList.remove("visible");
+
+      if (!validateAll()) {
+        const firstInvalid = form.querySelector(".invalid");
+        if (firstInvalid) firstInvalid.focus();
+        return;
+      }
+
+      toast.classList.add("visible");
+    });
+
+    form.addEventListener("reset", () => {
+      toast.classList.remove("visible");
+      form.querySelectorAll(".invalid").forEach((el) => el.classList.remove("invalid"));
+      form.querySelectorAll(".error.visible").forEach((el) => {
+        el.textContent = "";
+        el.classList.remove("visible");
+      });
+    });
+  </script>
+</body>
+</html>
